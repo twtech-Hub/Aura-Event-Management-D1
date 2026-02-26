@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Invitation | AURA Signature Events</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['"Cinzel"', 'serif'],
+                        body: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        aura: {
+                            black: '#050505',
+                            dark: '#111111',
+                            gold: '#D4AF37',
+                            goldHover: '#B5952F',
+                            glass: 'rgba(255, 255, 255, 0.03)',
+                            glassBorder: 'rgba(255, 255, 255, 0.08)',
+                            text: '#E5E5E5',
+                            muted: '#888888'
+                        }
+                    },
+                    animation: {
+                        'pulse-glow': 'pulse-glow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: 1, filter: 'brightness(1)' },
+                            '50%': { opacity: .7, filter: 'brightness(1.5)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #050505; color: #E5E5E5; overflow-x: hidden; font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; }
+
+        h1, h2, h3, h4, h5, h6 { font-family: 'Cinzel', serif; }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.25, 1, 0.5, 1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-panel:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .aura-input {
+            width: 100%; background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 1.5rem; color: #fff; outline: none; transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        .aura-input:focus { border-color: #D4AF37; box-shadow: 0 0 15px rgba(212, 175, 55, 0.2); }
+
+        /* Accordion */
+        .acc-content { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1); }
+        .acc-content.open { max-height: 250px; }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="selection:bg-aura-gold selection:text-aura-black">
+
+    <nav id="navbar" class="fixed w-full top-0 z-[100] transition-all duration-500 bg-transparent border-b border-transparent py-4">
+        <div class="max-w-[95%] mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 border border-aura-gold flex items-center justify-center text-aura-gold group-hover:bg-aura-gold group-hover:text-aura-black transition-all duration-500">
+                    <span class="font-heading font-bold text-xl">A</span>
+                </div>
+                <span class="font-heading font-bold tracking-[0.3em] text-lg text-white">AURA</span>
+            </a>
+
+            <div class="hidden lg:flex items-center gap-8 text-xs font-bold uppercase tracking-widest text-aura-muted">
+                <a href="index.html" class="hover:text-white transition-colors">The Stage</a>
+                <a href="about.html" class="hover:text-white transition-colors">Story</a>
+                <div class="relative group py-4">
+                    <span class="cursor-pointer hover:text-white transition-colors">Expertise <i class="fa-solid fa-angle-down ml-1 text-[10px]"></i></span>
+                    <div class="absolute top-full left-1/2 -translate-x-1/2 w-48 glass-panel opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 flex flex-col p-2">
+                        <a href="weddings.html" class="p-3 hover:bg-white/5 hover:text-aura-gold transition-colors text-center">Weddings</a>
+                        <a href="corporate.html" class="p-3 hover:bg-white/5 hover:text-aura-gold transition-colors text-center">Corporate</a>
+                    </div>
+                </div>
+                <a href="venues.html" class="hover:text-white transition-colors">Venues</a>
+                <a href="gallery.html" class="hover:text-white transition-colors">Archive</a>
+                <a href="calculator.html" class="hover:text-white transition-colors">Estimator</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden md:inline-block border border-aura-gold bg-aura-gold text-aura-black px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-transparent hover:text-aura-gold transition-all duration-500">
+                    Plan Event
+                </a>
+                <button id="mobile-menu-btn" class="lg:hidden text-white text-2xl"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="mobile-drawer" class="fixed inset-0 bg-aura-black/95 backdrop-blur-3xl z-[90] translate-x-full transition-transform duration-500 flex flex-col justify-center items-center">
+        <button id="close-drawer" class="absolute top-8 right-8 text-white text-3xl"><i class="fa-solid fa-xmark"></i></button>
+        <div class="flex flex-col gap-8 text-center text-xl font-heading tracking-widest uppercase">
+            <a href="index.html" class="text-white hover:text-aura-gold">The Stage</a>
+            <a href="about.html" class="text-white hover:text-aura-gold">Our Story</a>
+            <a href="weddings.html" class="text-white hover:text-aura-gold">Weddings</a>
+            <a href="corporate.html" class="text-white hover:text-aura-gold">Corporate</a>
+            <a href="venues.html" class="text-white hover:text-aura-gold">Venues</a>
+            <a href="gallery.html" class="text-white hover:text-aura-gold">Archive</a>
+            <a href="calculator.html" class="text-white hover:text-aura-gold">Estimator</a>
+            <a href="contact.html" class="text-aura-gold border-b border-aura-gold pb-2 mt-4">Plan Event</a>
+        </div>
+    </div>
+
+    <main>
+        <section class="relative min-h-[70vh] w-full flex items-center justify-center overflow-hidden bg-aura-black border-b border-aura-glassBorder">
+            <div class="absolute inset-0 z-0 opacity-20">
+                <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=2000" class="w-full h-full object-cover grayscale">
+                <div class="absolute inset-0 bg-gradient-to-t from-aura-black via-aura-black/80 to-transparent"></div>
+            </div>
+
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-aura-gold/10 rounded-full blur-[100px] animate-pulse-glow z-0"></div>
+
+            <div class="relative z-10 text-center px-6 max-w-4xl reveal pt-20">
+                <span class="text-[10px] md:text-xs font-bold uppercase tracking-[0.4em] text-aura-gold mb-6 block">Initiate Contact</span>
+                <h1 class="text-4xl md:text-7xl font-black text-white leading-tight mb-6">
+                    The Formal <br><span class="italic font-light text-aura-gold">Invitation.</span>
+                </h1>
+                <p class="text-sm md:text-base text-aura-text font-light max-w-2xl mx-auto leading-relaxed">
+                    Begin the architectural process. Whether an opulent multi-day wedding or an executive summit, we await your parameters.
+                </p>
+            </div>
+        </section>
+
+        <section class="py-20 px-6 bg-aura-dark border-b border-aura-glassBorder">
+            <div class="max-w-4xl mx-auto text-center reveal">
+                <h2 class="text-2xl md:text-3xl font-heading leading-snug text-white font-light mb-6">
+                    "A legacy event is not planned via automated emails. It requires profound dialogue. We prioritize immediate, discreet, and deeply attentive communication."
+                </h2>
+                <div class="w-[1px] h-12 bg-aura-gold mx-auto"></div>
+            </div>
+        </section>
+
+        <section class="py-32 px-6 bg-aura-black relative">
+            <div class="max-w-[95%] mx-auto grid md:grid-cols-3 gap-8 reveal">
+                <a href="https://wa.me/8801700000000" class="glass-panel p-10 text-center group cursor-pointer hover:-translate-y-4 transition-transform duration-500">
+                    <div class="w-16 h-16 border border-aura-glassBorder rounded-full flex items-center justify-center text-aura-gold text-2xl mx-auto mb-6 group-hover:bg-aura-gold group-hover:text-aura-black transition-all"><i class="fa-brands fa-whatsapp"></i></div>
+                    <h4 class="font-heading text-xl text-white mb-2">Concierge Pulse</h4>
+                    <p class="text-[10px] uppercase tracking-widest text-aura-muted mb-4 font-bold">Instant Dispatch</p>
+                    <span class="text-xs text-aura-gold uppercase tracking-widest border-b border-aura-gold pb-1">Start Transmission</span>
+                </a>
+                
+                <a href="tel:+8801700000000" class="glass-panel p-10 text-center group cursor-pointer hover:-translate-y-4 transition-transform duration-500 transform md:-translate-y-6">
+                    <div class="w-16 h-16 border border-aura-glassBorder rounded-full flex items-center justify-center text-aura-gold text-2xl mx-auto mb-6 group-hover:bg-aura-gold group-hover:text-aura-black transition-all"><i class="fa-solid fa-phone-volume"></i></div>
+                    <h4 class="font-heading text-xl text-white mb-2">Director's Line</h4>
+                    <p class="text-[10px] uppercase tracking-widest text-aura-muted mb-4 font-bold">Voice Uplink (8AM - 10PM)</p>
+                    <span class="text-xs text-aura-gold uppercase tracking-widest border-b border-aura-gold pb-1">+880 1700 000 000</span>
+                </a>
+                
+                <a href="mailto:protocol@aura.events" class="glass-panel p-10 text-center group cursor-pointer hover:-translate-y-4 transition-transform duration-500">
+                    <div class="w-16 h-16 border border-aura-glassBorder rounded-full flex items-center justify-center text-aura-gold text-2xl mx-auto mb-6 group-hover:bg-aura-gold group-hover:text-aura-black transition-all"><i class="fa-solid fa-envelope-open-text"></i></div>
+                    <h4 class="font-heading text-xl text-white mb-2">Formal Dossier</h4>
+                    <p class="text-[10px] uppercase tracking-widest text-aura-muted mb-4 font-bold">B2B & Media</p>
+                    <span class="text-xs text-aura-gold uppercase tracking-widest border-b border-aura-gold pb-1">protocol@aura.events</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="py-32 px-6 bg-aura-dark border-y border-aura-glassBorder">
+            <div class="max-w-[95%] mx-auto grid lg:grid-cols-2 gap-20 items-center reveal">
+                <div class="space-y-8">
+                    <span class="text-[10px] uppercase tracking-widest text-aura-gold font-bold border-b border-aura-gold pb-1">The Headquarters</span>
+                    <h2 class="text-4xl md:text-5xl font-heading leading-tight text-white">The Design <br><span class="italic text-aura-gold">Studio.</span></h2>
+                    <p class="text-aura-muted text-lg leading-relaxed font-light">
+                        Located in the prestigious Glasshouse on Gulshan Avenue. This is where fabrics are touched, 3D grids are reviewed, and contracts are finalized.
+                    </p>
+                    <div class="bg-aura-black p-8 border border-aura-glassBorder space-y-4">
+                        <p class="font-heading text-xl text-white">Level 8, The Glasshouse</p>
+                        <p class="text-sm text-aura-muted font-light">Road 45, Gulshan 2<br>Dhaka 1212, Bangladesh</p>
+                        <p class="text-[10px] uppercase tracking-widest text-aura-gold mt-4"><i class="fa-solid fa-lock mr-2"></i> Meetings strictly by appointment.</p>
+                    </div>
+                </div>
+                <div class="glass-panel p-4 h-[500px]">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000" class="w-full h-full object-cover grayscale opacity-60">
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32 px-6 bg-aura-black relative">
+            <div class="max-w-[95%] mx-auto grid lg:grid-cols-2 gap-16 reveal">
+                
+                <div class="glass-panel p-10 border-t-2 border-aura-gold group hover:bg-white/5 transition-colors">
+                    <i class="fa-solid fa-car-side text-4xl text-aura-gold mb-8 group-hover:-translate-x-2 transition-transform"></i>
+                    <h3 class="text-2xl font-heading text-white mb-4">The Arrival Protocol.</h3>
+                    <p class="text-aura-muted font-light leading-relaxed mb-6 text-sm">
+                        Dhaka’s urban traffic necessitates precision. For all events we architect, we enforce a strict arrival protocol. We manage dedicated VIP lanes, coordinate directly with Dhaka Metropolitan Police for motorcade routing, and provide seamless valet grids to ensure ingress is invisible to the host.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-10 border-t-2 border-aura-gold group hover:bg-white/5 transition-colors">
+                    <i class="fa-solid fa-user-secret text-4xl text-aura-gold mb-8 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-2xl font-heading text-white mb-4">VVIP Security Integration.</h3>
+                    <p class="text-aura-muted font-light leading-relaxed mb-6 text-sm">
+                        High-net-worth weddings and summits frequently host diplomatic personnel and state figures. Our logistics team integrates seamlessly with state security (SSF) and private close-protection firms, managing 'Dark Grids' for secure holding rooms and paparazzi embargoes.
+                    </p>
+                </div>
+                
+            </div>
+        </section>
+
+        <section id="terminal" class="py-32 px-6 bg-aura-dark relative overflow-hidden border-y border-aura-glassBorder">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-aura-gold/5 rounded-full blur-[120px] pointer-events-none"></div>
+            
+            <div class="max-w-5xl mx-auto text-center relative z-10 reveal">
+                <h2 class="text-4xl md:text-6xl font-heading text-white mb-4">Submit the <span class="italic text-aura-gold">Dossier.</span></h2>
+                <p class="text-aura-muted text-sm font-light mb-16 max-w-xl mx-auto">Provide the fundamental parameters of your vision. An AURA Director will review your transmission and establish contact within 12 hours.</p>
+                
+                <form id="contact-form" class="glass-panel p-8 md:p-16 text-left shadow-[0_0_50px_rgba(0,0,0,0.5)]">
+                    <div class="grid md:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <label class="text-[10px] font-bold uppercase tracking-widest text-aura-muted mb-2 block">Host Identity</label>
+                            <input type="text" required class="aura-input" placeholder="Full Name or Corporation">
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold uppercase tracking-widest text-aura-muted mb-2 block">Direct Uplink</label>
+                            <input type="tel" required class="aura-input" placeholder="Phone (01X...)">
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-3 gap-8 mb-8">
+                        <div class="md:col-span-1">
+                            <label class="text-[10px] font-bold uppercase tracking-widest text-aura-muted mb-2 block">Target Date</label>
+                            <input type="month" required class="aura-input text-gray-400">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="text-[10px] font-bold uppercase tracking-widest text-aura-muted mb-2 block">Event Architecture Category</label>
+                            <select required class="aura-input text-gray-400 cursor-pointer">
+                                <option value="" disabled selected>Select the framework...</option>
+                                <option>Signature Wedding (Multiple Days)</option>
+                                <option>Corporate Summit / Gala</option>
+                                <option>Private Estate Celebration</option>
+                                <option>Destination Nuptials</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-10">
+                        <label class="text-[10px] font-bold uppercase tracking-widest text-aura-muted mb-2 block">Vision Directives</label>
+                        <textarea rows="4" required class="aura-input resize-none" placeholder="Provide guest estimates, desired venues (e.g. Radisson, ICCB), or specific aesthetic requirements..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-aura-gold text-aura-black font-bold uppercase tracking-widest text-xs py-5 hover:bg-white transition-all shadow-[0_0_20px_rgba(212,175,55,0.3)]">
+                        Transmit Official Inquiry
+                    </button>
+                    <p class="text-center text-[10px] uppercase tracking-widest text-aura-muted mt-6">All data transmitted is secured by strict AURA confidentiality protocols.</p>
+                </form>
+            </div>
+        </section>
+
+        <section class="py-32 px-6 bg-aura-black">
+            <div class="max-w-4xl mx-auto reveal">
+                <h3 class="text-4xl font-heading text-white mb-16 text-center">Protocol <span class="italic text-aura-gold">Inquiries.</span></h3>
+                
+                <div class="space-y-4">
+                    <div class="border-b border-aura-glassBorder pb-2">
+                        <button class="acc-btn w-full py-6 flex justify-between items-center text-left font-heading text-xl text-white group" onclick="toggleAcc(0)">
+                            <span>Does AURA accept single-day partial planning?</span>
+                            <i class="fa-solid fa-plus text-aura-gold transition-transform group-hover:scale-125"></i>
+                        </button>
+                        <div class="acc-content px-4 text-aura-muted font-light leading-relaxed text-sm"><p class="pb-8 pt-2">No. To ensure absolute quality control and maintain our architectural standards, we exclusively accept full-stack management contracts (Concept to Execution) for multi-day weddings or large-scale corporate galas.</p></div>
+                    </div>
+                    <div class="border-b border-aura-glassBorder pb-2">
+                        <button class="acc-btn w-full py-6 flex justify-between items-center text-left font-heading text-xl text-white group" onclick="toggleAcc(1)">
+                            <span>Do you handle destination events outside Bangladesh?</span>
+                            <i class="fa-solid fa-plus text-aura-gold transition-transform group-hover:scale-125"></i>
+                        </button>
+                        <div class="acc-content px-4 text-aura-muted font-light leading-relaxed text-sm"><p class="pb-8 pt-2">Yes. We specialize in cross-border logistics, specifically for high-net-worth clients looking to host events in Dubai, Thailand, or Turkey. We manage total vendor procurement and guest flight grids.</p></div>
+                    </div>
+                    <div class="border-b border-aura-glassBorder pb-2">
+                        <button class="acc-btn w-full py-6 flex justify-between items-center text-left font-heading text-xl text-white group" onclick="toggleAcc(2)">
+                            <span>How far in advance should we initiate contact?</span>
+                            <i class="fa-solid fa-plus text-aura-gold transition-transform group-hover:scale-125"></i>
+                        </button>
+                        <div class="acc-content px-4 text-aura-muted font-light leading-relaxed text-sm"><p class="pb-8 pt-2">For elite venues in Dhaka (Radisson, ICCB, InterContinental), the grid locks quickly during peak winter season (Nov-Feb). We mandate a minimum 6-month lead time for corporate galas and 8-10 months for signature weddings.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 bg-aura-gold text-aura-black text-center relative z-10">
+            <div class="max-w-3xl mx-auto reveal">
+                <i class="fa-solid fa-chess-knight text-4xl mb-6"></i>
+                <h2 class="text-3xl md:text-5xl font-heading mb-6 font-black">Join the Vanguard.</h2>
+                <p class="text-aura-black/80 font-medium mb-10 max-w-xl mx-auto">
+                    We are actively seeking obsessive perfectionists. If you command expertise in spatial design, corporate logistics, or high-end hospitality in Dhaka, we invite you to submit your credentials.
+                </p>
+                <a href="mailto:careers@aura.events" class="inline-block border-2 border-aura-black px-8 py-4 text-xs font-bold uppercase tracking-widest hover:bg-aura-black hover:text-aura-gold transition-colors">
+                    Submit Professional Dossier
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#020202] pt-24 pb-12 px-6 border-t border-aura-glassBorder relative z-20">
+        <div class="max-w-[95%] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-16">
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 border border-aura-gold flex items-center justify-center text-aura-gold">
+                        <span class="font-heading font-bold">A</span>
+                    </div>
+                    <span class="font-heading font-bold tracking-[0.3em] text-white">AURA</span>
+                </div>
+                <p class="text-aura-muted text-xs font-light leading-relaxed mb-8 max-w-xs">
+                    Architects of Bangladeshi Grandeur. <br>Elevating events through luminous design and relentless precision.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 glass-panel flex items-center justify-center text-white hover:text-aura-gold transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 glass-panel flex items-center justify-center text-white hover:text-aura-gold transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 glass-panel flex items-center justify-center text-white hover:text-aura-gold transition-colors"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="font-heading text-white mb-6 tracking-widest text-sm">Expertise</h4>
+                <ul class="space-y-4 text-xs font-light text-aura-muted uppercase tracking-wider">
+                    <li><a href="weddings.html" class="hover:text-aura-gold transition-colors">Signature Weddings</a></li>
+                    <li><a href="corporate.html" class="hover:text-aura-gold transition-colors">Corporate Galas</a></li>
+                    <li><a href="venues.html" class="hover:text-aura-gold transition-colors">Venue Procurement</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-heading text-white mb-6 tracking-widest text-sm">Navigation</h4>
+                <ul class="space-y-4 text-xs font-light text-aura-muted uppercase tracking-wider">
+                    <li><a href="about.html" class="hover:text-aura-gold transition-colors">Our Story</a></li>
+                    <li><a href="gallery.html" class="hover:text-aura-gold transition-colors">The Archive</a></li>
+                    <li><a href="calculator.html" class="hover:text-aura-gold transition-colors">Budget Estimator</a></li>
+                    <li><a href="contact.html" class="text-aura-gold font-bold transition-colors">Plan Event</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-heading text-white mb-6 tracking-widest text-sm">Command Center</h4>
+                <address class="not-italic text-xs font-light text-aura-muted space-y-4">
+                    <p class="flex items-start gap-3"><i class="fa-solid fa-location-dot text-aura-gold mt-1"></i> Level 8, The Glasshouse<br>Gulshan Avenue, Dhaka</p>
+                    <p class="flex items-center gap-3"><i class="fa-solid fa-phone text-aura-gold"></i> +880 1700 000 000</p>
+                    <p class="flex items-center gap-3"><i class="fa-solid fa-envelope text-aura-gold"></i> protocol@aura.events</p>
+                </address>
+            </div>
+        </div>
+        
+        <div class="max-w-[95%] mx-auto border-t border-aura-glassBorder pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-bold uppercase tracking-[0.2em] text-aura-muted">
+            <p>&copy; 2026 AURA SIGNATURE EVENTS BD.</p>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-white">Privacy Node</a>
+                <a href="#" class="hover:text-white">Terms of Grid</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="fixed top-10 right-6 glass-panel border-l-2 border-aura-gold p-4 transform translate-x-[150%] transition-transform duration-500 z-[200] flex items-center gap-4 shadow-2xl">
+        <div class="w-10 h-10 bg-aura-gold flex items-center justify-center text-aura-black rounded-sm">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+            <p class="font-bold text-white text-xs uppercase tracking-widest">Dossier Transmitted</p>
+            <p class="text-[10px] text-aura-muted mt-1 font-light">An architect will contact you shortly.</p>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const closeBtn = document.getElementById('close-drawer');
+        const drawer = document.getElementById('mobile-drawer');
+        
+        menuBtn.addEventListener('click', () => drawer.classList.remove('translate-x-full'));
+        closeBtn.addEventListener('click', () => drawer.classList.add('translate-x-full'));
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-aura-black/90', 'backdrop-blur-md', 'border-aura-glassBorder', 'shadow-2xl');
+                nav.classList.remove('bg-transparent', 'border-transparent');
+            } else {
+                nav.classList.remove('bg-aura-black/90', 'backdrop-blur-md', 'border-aura-glassBorder', 'shadow-2xl');
+                nav.classList.add('bg-transparent', 'border-transparent');
+            }
+        });
+
+        // Scroll Reveal Engine
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => observer.observe(el));
+
+        // Accordion Engine
+        function toggleAcc(idx) {
+            const contents = document.querySelectorAll('.acc-content');
+            const icons = document.querySelectorAll('.acc-btn i');
+            const isOpen = contents[idx].classList.contains('open');
+            contents.forEach(c => c.classList.remove('open'));
+            icons.forEach(i => i.style.transform = 'rotate(0deg)');
+            if(!isOpen) { 
+                contents[idx].classList.add('open'); 
+                icons[idx].style.transform = 'rotate(45deg)'; 
+            }
+        }
+
+        // Form Submission Simulation
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> TRANSMITTING...';
+            btn.classList.add('opacity-80', 'pointer-events-none');
+            
+            setTimeout(() => {
+                this.reset();
+                btn.innerText = originalText;
+                btn.classList.remove('opacity-80', 'pointer-events-none');
+                
+                const toast = document.getElementById('toast');
+                toast.classList.remove('translate-x-[150%]');
+                setTimeout(() => toast.classList.add('translate-x-[150%]'), 4000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
